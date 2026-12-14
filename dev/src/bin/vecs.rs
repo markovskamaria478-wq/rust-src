@@ -32,4 +32,9 @@ fn main() {
     let ptr = leaked.as_mut_ptr();
     let v = unsafe { Vec::from_raw_parts(ptr, length, length) };
     println!("from raw parts: {v:?}");
+
+    // reserve
+    let mut v = Vec::<i32>::new();
+    v.reserve(10);
+    assert!(v.capacity() >= 10);
 }
