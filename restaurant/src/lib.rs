@@ -1,8 +1,20 @@
-pub mod operations;
+// mod operations; 
 
-mod front_of_house {
+pub mod front_of_house {
+    pub mod opening {
+        pub fn open_the_door() {
+            println!("Door opened!");
+        }
+    }
+
+    pub mod closing {
+        pub fn close_the_door() {
+            println!("Door closed!");
+        }
+    }
+
     pub mod hosting {
-        fn add_to_waitlist() {}
+        pub fn add_to_waitlist() {}
 
         pub fn seat_at_table() {
             println!("Guest seated at table!");
@@ -20,8 +32,11 @@ mod front_of_house {
     }
 }
 
-pub use operations::dining::eat_at_restaurant;
+use crate::front_of_house::opening;
+pub use crate::front_of_house::closing;
 
 pub fn start_shift() {
-    eat_at_restaurant();
+    // crate::front_of_house::opening::open_the_door();
+    opening::open_the_door();
+    println!("Shift started!");
 }
