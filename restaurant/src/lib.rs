@@ -1,4 +1,13 @@
-// mod operations; 
+pub mod operations; 
+
+mod reviews;
+
+// pub use reviews::leave_review;
+
+pub fn read_review() {
+    let review = reviews::leave_review();
+    println!("{review}")
+}
 
 pub mod front_of_house {
     pub mod opening {

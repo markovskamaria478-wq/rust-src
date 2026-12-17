@@ -20,8 +20,8 @@ fn main() {
     }
     println!("{vec_even:?}");
 
-    let mut iter = [true, false].iter().cycle();
-    v.retain(|_| *iter.next().unwrap());
+    let mut iter = [true, false].into_iter().cycle();
+    v.retain(|_| iter.next().unwrap());
     println!("{v:?}");
 
     // leak
@@ -37,4 +37,32 @@ fn main() {
     let mut v = Vec::<i32>::new();
     v.reserve(10);
     assert!(v.capacity() >= 10);
+
+    // ch08-01-vectors
+    let mut v = vec![1, 2, 3, 4, 5];
+    for i in v.iter_mut(){
+        *i += 1;
+    }
+    println!("{v:?}");
+
+    let mut v = vec!['a', '🦊'];
+    let x = v[0];
+    unsafe {
+        let mut ptr = v.as_mut_ptr() as *mut u8;
+        ptr = ptr.add(4);
+        let first = *ptr;
+        let second = *ptr.add(1);
+        let third = *ptr.add(2);
+        let forth = *ptr.add(3);
+        println!("{first:#04x} {second:#04x} {third:#04x} {forth:#04x}");
+        // 
+    };
+
+    // ch08-02-strings
+    let tic = String::from("tic");
+    let tac = String::from("tac");
+    let toe = String::from("toe");
+    let s = format!("{tic}-{tac}-{toe}");
+    println!("{s}");
+    println!("{toe}");
 }
