@@ -1,0 +1,8 @@
+/api/login 200 120
+/api/users 500 950
+CORRUPTED_LINE
+/api/checkout 200 450
+/api/products 200 invalid
+/api/search 200 310
+/api/profile 200 -45
+/api/settings 200 450 extra_data
